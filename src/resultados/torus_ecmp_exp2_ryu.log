@@ -1,0 +1,375 @@
+loading app topo_discover.py
+loading app ryu.topology.switches
+loading app ryu.controller.ofp_handler
+instantiating app topo_discover.py of TopoDiscover
+instantiating app ryu.topology.switches of Switches
+instantiating app ryu.controller.ofp_handler of OFPHandler
+
+Switches mapeados atualmente: [1]
+
+Switches mapeados atualmente: [1, 2]
+
+Switches mapeados atualmente: [1, 2, 3]
+
+Switches mapeados atualmente: [1, 2, 3, 4]
+
+Switches mapeados atualmente: [1, 2, 3, 4, 5]
+
+Switches mapeados atualmente: [1, 2, 3, 4, 5, 6]
+
+Switches mapeados atualmente: [1, 2, 3, 4, 5, 6, 7]
+
+Switches mapeados atualmente: [1, 2, 3, 4, 5, 6, 7, 8]
+
+Switches mapeados atualmente: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+  10.0.0.3 (MAC 3a:57:1b:3c:90:00) -> s3 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+  10.0.0.3 (MAC 3a:57:1b:3c:90:00) -> s3 (porta 1)
+  10.0.0.4 (MAC 7e:8c:fe:31:7d:e2) -> s4 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+  10.0.0.3 (MAC 3a:57:1b:3c:90:00) -> s3 (porta 1)
+  10.0.0.4 (MAC 7e:8c:fe:31:7d:e2) -> s4 (porta 1)
+  10.0.0.5 (MAC ae:69:84:5e:ba:bf) -> s5 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+  10.0.0.3 (MAC 3a:57:1b:3c:90:00) -> s3 (porta 1)
+  10.0.0.4 (MAC 7e:8c:fe:31:7d:e2) -> s4 (porta 1)
+  10.0.0.5 (MAC ae:69:84:5e:ba:bf) -> s5 (porta 1)
+  10.0.0.6 (MAC 56:f2:64:0c:72:e3) -> s6 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+  10.0.0.3 (MAC 3a:57:1b:3c:90:00) -> s3 (porta 1)
+  10.0.0.4 (MAC 7e:8c:fe:31:7d:e2) -> s4 (porta 1)
+  10.0.0.5 (MAC ae:69:84:5e:ba:bf) -> s5 (porta 1)
+  10.0.0.6 (MAC 56:f2:64:0c:72:e3) -> s6 (porta 1)
+  10.0.0.7 (MAC 0e:89:5c:38:af:81) -> s7 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+  10.0.0.3 (MAC 3a:57:1b:3c:90:00) -> s3 (porta 1)
+  10.0.0.4 (MAC 7e:8c:fe:31:7d:e2) -> s4 (porta 1)
+  10.0.0.5 (MAC ae:69:84:5e:ba:bf) -> s5 (porta 1)
+  10.0.0.6 (MAC 56:f2:64:0c:72:e3) -> s6 (porta 1)
+  10.0.0.7 (MAC 0e:89:5c:38:af:81) -> s7 (porta 1)
+  10.0.0.8 (MAC 06:1c:7c:e1:ab:f5) -> s8 (porta 1)
+Conexo: True
+=============================================
+
+================= TOPOLOGIA =================
+Switches: 
+  s1
+  s2
+  s3
+  s4
+  s5
+  s6
+  s7
+  s8
+  s9
+Enlaces entre switches:
+  s1 (porta 2) <-> s2 (porta 2)
+  s1 (porta 4) <-> s3 (porta 2)
+  s1 (porta 3) <-> s4 (porta 2)
+  s1 (porta 5) <-> s7 (porta 2)
+  s2 (porta 3) <-> s3 (porta 3)
+  s2 (porta 4) <-> s5 (porta 2)
+  s2 (porta 5) <-> s8 (porta 2)
+  s3 (porta 4) <-> s6 (porta 2)
+  s3 (porta 5) <-> s9 (porta 2)
+  s4 (porta 3) <-> s5 (porta 3)
+  s4 (porta 5) <-> s6 (porta 3)
+  s4 (porta 4) <-> s7 (porta 3)
+  s5 (porta 4) <-> s6 (porta 4)
+  s5 (porta 5) <-> s8 (porta 3)
+  s6 (porta 5) <-> s9 (porta 3)
+  s7 (porta 4) <-> s8 (porta 4)
+  s7 (porta 5) <-> s9 (porta 4)
+  s8 (porta 5) <-> s9 (porta 5)
+Hosts:
+  10.0.0.1 (MAC 12:8d:b6:ed:f0:90) -> s1 (porta 1)
+  10.0.0.2 (MAC 0a:c5:b8:e1:32:93) -> s2 (porta 1)
+  10.0.0.3 (MAC 3a:57:1b:3c:90:00) -> s3 (porta 1)
+  10.0.0.4 (MAC 7e:8c:fe:31:7d:e2) -> s4 (porta 1)
+  10.0.0.5 (MAC ae:69:84:5e:ba:bf) -> s5 (porta 1)
+  10.0.0.6 (MAC 56:f2:64:0c:72:e3) -> s6 (porta 1)
+  10.0.0.7 (MAC 0e:89:5c:38:af:81) -> s7 (porta 1)
+  10.0.0.8 (MAC 06:1c:7c:e1:ab:f5) -> s8 (porta 1)
+  10.0.0.9 (MAC fa:8f:ca:6f:ab:02) -> s9 (porta 1)
+Conexo: True
+=============================================

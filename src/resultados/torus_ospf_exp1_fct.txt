@@ -1,0 +1,4 @@
+topology=torus
+routing=ospf
+exp=1
+fct_seconds=71.6479

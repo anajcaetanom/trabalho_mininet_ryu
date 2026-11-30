@@ -1,0 +1,4 @@
+topology=spineleaf
+routing=ospf
+exp=1
+fct_seconds=44.6459
