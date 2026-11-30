@@ -22,11 +22,11 @@ SCENARIOS = [
 
 def parse_bwm_csv(filepath):
     """
-    Lê o CSV do bwm-ng (-u bits) e agrega a vazão total (Mbps) por switch ao longo do tempo.
+    Lê o CSV do bwm-ng (-u bits) e agrega a vazão média (Mbps) por switch
+    em janelas de 1 segundo, eliminando o ruído de leitura sub-segundo.
     """
-    raw_data = defaultdict(lambda: defaultdict(float))
-    timestamps = []
-    seen_ts = set()
+    bucket_sum = defaultdict(lambda: defaultdict(float))
+    bucket_count = defaultdict(lambda: defaultdict(int))
 
     with open(filepath, "r", encoding="utf-8") as f:
         reader = csv.reader(f, delimiter=";")
@@ -34,7 +34,7 @@ def parse_bwm_csv(filepath):
             if len(row) < 5 or row[0].startswith("#"):
                 continue
             try:
-                ts = float(row[0])
+                ts_sec = int(float(row[0]))  # agrupa por segundo inteiro
                 iface = row[1].strip()
                 bits_total = float(row[4])
             except ValueError:
@@ -47,23 +47,35 @@ def parse_bwm_csv(filepath):
             if not sw.startswith("s"):
                 continue
 
-            if ts not in seen_ts:
-                seen_ts.add(ts)
-                timestamps.append(ts)
+            bucket_sum[ts_sec][sw] += bits_total / 1e6
+            bucket_count[ts_sec][sw] += 1
 
-            raw_data[ts][sw] += bits_total / 1e6  # converte bits/s para Mbps
-
-    if not timestamps:
+    if not bucket_sum:
         return [], {}
 
-    t0 = timestamps[0]
-    rel_times = [t - t0 for t in timestamps]
+    sorted_secs = sorted(bucket_sum.keys())
+    # Remove o primeiro e último segundo parciais para evitar pontas artificiais
+    if len(sorted_secs) > 2:
+        sorted_secs = sorted_secs[1:-1]
+
+    t0 = sorted_secs[0]
+    rel_times = [s - t0 for s in sorted_secs]
+
     switches = sorted(
-        {sw for ts_dict in raw_data.values() for sw in ts_dict},
+        {sw for sec_dict in bucket_sum.values() for sw in sec_dict},
         key=lambda name: (len(name), name),
     )
 
-    series = {sw: [raw_data[t].get(sw, 0.0) for t in timestamps] for sw in switches}
+    series = {}
+    for sw in switches:
+        vals = []
+        for s in sorted_secs:
+            # Multiplica por 2 pois bwm-ng -t 500 gera 1 amostra cheia e 1 amostra zero por segundo
+            cnt = bucket_count[s][sw]
+            avg_mbps = (bucket_sum[s][sw] / cnt) * 2 if cnt > 0 else 0.0
+            vals.append(avg_mbps)
+        series[sw] = vals
+
     return rel_times, series
 
 
