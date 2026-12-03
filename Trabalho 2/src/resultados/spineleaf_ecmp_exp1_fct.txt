@@ -1,4 +1,4 @@
 topology=spineleaf
 routing=ecmp
 exp=1
-fct_seconds=44.6062
+fct_seconds=44.7591

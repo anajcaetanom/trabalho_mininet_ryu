@@ -1,4 +1,4 @@
 topology=torus
 routing=ecmp
 exp=1
-fct_seconds=71.5645
+fct_seconds=71.5310
