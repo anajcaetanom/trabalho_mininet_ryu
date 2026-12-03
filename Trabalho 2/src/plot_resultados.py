@@ -22,11 +22,13 @@ SCENARIOS = [
 
 def parse_bwm_csv(filepath):
     """
-    Lê o CSV do bwm-ng (-u bits) e agrega a vazão média (Mbps) por switch
-    em janelas de 1 segundo, eliminando o ruído de leitura sub-segundo.
+    Lê o CSV do bwm-ng. Os valores da coluna 'total' estão em bytes/s
+    (apesar do -u bits), então são convertidos para Mbps (x8 / 1e6).
+    Para cada segundo e cada porta, faz a média das amostras de 500 ms.
+    Depois soma as portas de cada switch (entrada + saída).
     """
-    bucket_sum = defaultdict(lambda: defaultdict(float))
-    bucket_count = defaultdict(lambda: defaultdict(int))
+    port_sum = defaultdict(lambda: defaultdict(float))
+    port_cnt = defaultdict(lambda: defaultdict(int))
 
     with open(filepath, "r", encoding="utf-8") as f:
         reader = csv.reader(f, delimiter=";")
@@ -34,49 +36,41 @@ def parse_bwm_csv(filepath):
             if len(row) < 5 or row[0].startswith("#"):
                 continue
             try:
-                ts_sec = int(float(row[0]))  # agrupa por segundo inteiro
+                ts_sec = int(float(row[0]))
                 iface = row[1].strip()
-                bits_total = float(row[4])
+                bytes_total = float(row[4])
             except ValueError:
                 continue
 
             if "-eth" not in iface:
                 continue
-
-            sw = iface.split("-eth", maxsplit=1)[0]
-            if not sw.startswith("s"):
+            if not iface.split("-eth", maxsplit=1)[0].startswith("s"):
                 continue
 
-            bucket_sum[ts_sec][sw] += bits_total / 1e6
-            bucket_count[ts_sec][sw] += 1
+            port_sum[ts_sec][iface] += bytes_total
+            port_cnt[ts_sec][iface] += 1
 
-    if not bucket_sum:
+    if not port_sum:
         return [], {}
 
-    sorted_secs = sorted(bucket_sum.keys())
-    # Remove o primeiro e último segundo parciais para evitar pontas artificiais
+    sorted_secs = sorted(port_sum.keys())
+    # Remove o primeiro e o último segundo (parciais)
     if len(sorted_secs) > 2:
         sorted_secs = sorted_secs[1:-1]
 
     t0 = sorted_secs[0]
     rel_times = [s - t0 for s in sorted_secs]
 
-    switches = sorted(
-        {sw for sec_dict in bucket_sum.values() for sw in sec_dict},
-        key=lambda name: (len(name), name),
-    )
+    series = defaultdict(lambda: [0.0] * len(sorted_secs))
+    for i, sec in enumerate(sorted_secs):
+        for iface, total in port_sum[sec].items():
+            sw = iface.split("-eth", maxsplit=1)[0]
+            # taxa da porta neste segundo = média das amostras, em Mbps
+            rate_mbps = (total / port_cnt[sec][iface]) * 8 / 1e6
+            series[sw][i] += rate_mbps
 
-    series = {}
-    for sw in switches:
-        vals = []
-        for s in sorted_secs:
-            # Multiplica por 2 pois bwm-ng -t 500 gera 1 amostra cheia e 1 amostra zero por segundo
-            cnt = bucket_count[s][sw]
-            avg_mbps = (bucket_sum[s][sw] / cnt) * 2 if cnt > 0 else 0.0
-            vals.append(avg_mbps)
-        series[sw] = vals
-
-    return rel_times, series
+    switches = sorted(series.keys(), key=lambda name: (len(name), name))
+    return rel_times, {sw: series[sw] for sw in switches}
 
 
 def plot_throughput_lines():

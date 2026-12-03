@@ -61,6 +61,20 @@ def start_ryu(routing_method, log_fp):
         stderr=subprocess.STDOUT,
     )
 
+def ler_contadores():
+    """Lê bytes enviados (tx) e recebidos (rx) de todas as portas dos switches."""
+    dados = {}
+    for ifc in os.listdir("/sys/class/net"):
+        if "-eth" not in ifc:
+            continue
+        base = f"/sys/class/net/{ifc}/statistics"
+        with open(f"{base}/tx_bytes") as f:
+            tx = int(f.read())
+        with open(f"{base}/rx_bytes") as f:
+            rx = int(f.read())
+        dados[ifc] = (tx, rx)
+    return dados
+
 
 def run_experiment(topology_name, routing_method, exp_num, block_size="25M", link_bw=10):
     os.makedirs("resultados", exist_ok=True)
@@ -122,6 +136,8 @@ def run_experiment(topology_name, routing_method, exp_num, block_size="25M", lin
             for h in net.hosts:
                 h.cmd("iperf -s -D")
             time.sleep(1)
+            
+            antes = ler_contadores()
 
             client_procs = []
             t_start = time.time()
@@ -147,6 +163,14 @@ def run_experiment(topology_name, routing_method, exp_num, block_size="25M", lin
 
             for p in client_procs:
                 p.wait()
+
+            depois = ler_contadores()
+            with open(f"{prefix}_contadores.csv", "w", encoding="utf-8") as f:
+                f.write("iface;tx_bytes;rx_bytes\n")
+                for ifc in sorted(depois):
+                    tx = depois[ifc][0] - antes[ifc][0]
+                    rx = depois[ifc][1] - antes[ifc][1]
+                    f.write(f"{ifc};{tx};{rx}\n")
 
             fct_total = time.time() - t_start
             print(f"\n>>> FCT Total ({topology_name} | {routing_method} | exp {exp_num}): {fct_total:.3f} s\n")

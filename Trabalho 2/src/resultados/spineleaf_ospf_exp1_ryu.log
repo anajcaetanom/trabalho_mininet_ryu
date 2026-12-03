@@ -45,7 +45,7 @@ Enlaces entre switches:
   s2 (porta 5) <-> s7 (porta 3)
   s2 (porta 6) <-> s8 (porta 3)
 Hosts:
-  10.0.0.1 (MAC 62:d2:16:45:b4:52) -> s3 (porta 1)
+  10.0.0.1 (MAC 32:b6:1a:c2:14:47) -> s3 (porta 1)
 Conexo: True
 =============================================
 
@@ -73,8 +73,8 @@ Enlaces entre switches:
   s2 (porta 5) <-> s7 (porta 3)
   s2 (porta 6) <-> s8 (porta 3)
 Hosts:
-  10.0.0.1 (MAC 62:d2:16:45:b4:52) -> s3 (porta 1)
-  10.0.0.2 (MAC 9a:ad:a5:1b:c5:4b) -> s4 (porta 1)
+  10.0.0.1 (MAC 32:b6:1a:c2:14:47) -> s3 (porta 1)
+  10.0.0.2 (MAC 62:e5:87:a3:a3:79) -> s4 (porta 1)
 Conexo: True
 =============================================
 
@@ -102,9 +102,9 @@ Enlaces entre switches:
   s2 (porta 5) <-> s7 (porta 3)
   s2 (porta 6) <-> s8 (porta 3)
 Hosts:
-  10.0.0.1 (MAC 62:d2:16:45:b4:52) -> s3 (porta 1)
-  10.0.0.2 (MAC 9a:ad:a5:1b:c5:4b) -> s4 (porta 1)
-  10.0.0.3 (MAC 12:57:27:0b:a5:9b) -> s5 (porta 1)
+  10.0.0.1 (MAC 32:b6:1a:c2:14:47) -> s3 (porta 1)
+  10.0.0.2 (MAC 62:e5:87:a3:a3:79) -> s4 (porta 1)
+  10.0.0.3 (MAC 4e:db:66:20:de:6e) -> s5 (porta 1)
 Conexo: True
 =============================================
 
@@ -132,10 +132,10 @@ Enlaces entre switches:
   s2 (porta 5) <-> s7 (porta 3)
   s2 (porta 6) <-> s8 (porta 3)
 Hosts:
-  10.0.0.1 (MAC 62:d2:16:45:b4:52) -> s3 (porta 1)
-  10.0.0.2 (MAC 9a:ad:a5:1b:c5:4b) -> s4 (porta 1)
-  10.0.0.3 (MAC 12:57:27:0b:a5:9b) -> s5 (porta 1)
-  10.0.0.4 (MAC 0e:dc:a9:7e:e8:f4) -> s6 (porta 1)
+  10.0.0.1 (MAC 32:b6:1a:c2:14:47) -> s3 (porta 1)
+  10.0.0.2 (MAC 62:e5:87:a3:a3:79) -> s4 (porta 1)
+  10.0.0.3 (MAC 4e:db:66:20:de:6e) -> s5 (porta 1)
+  10.0.0.4 (MAC d2:ab:8a:18:55:cc) -> s6 (porta 1)
 Conexo: True
 =============================================
 
@@ -163,11 +163,11 @@ Enlaces entre switches:
   s2 (porta 5) <-> s7 (porta 3)
   s2 (porta 6) <-> s8 (porta 3)
 Hosts:
-  10.0.0.1 (MAC 62:d2:16:45:b4:52) -> s3 (porta 1)
-  10.0.0.2 (MAC 9a:ad:a5:1b:c5:4b) -> s4 (porta 1)
-  10.0.0.3 (MAC 12:57:27:0b:a5:9b) -> s5 (porta 1)
-  10.0.0.4 (MAC 0e:dc:a9:7e:e8:f4) -> s6 (porta 1)
-  10.0.0.5 (MAC be:00:f8:17:9a:6d) -> s7 (porta 1)
+  10.0.0.1 (MAC 32:b6:1a:c2:14:47) -> s3 (porta 1)
+  10.0.0.2 (MAC 62:e5:87:a3:a3:79) -> s4 (porta 1)
+  10.0.0.3 (MAC 4e:db:66:20:de:6e) -> s5 (porta 1)
+  10.0.0.4 (MAC d2:ab:8a:18:55:cc) -> s6 (porta 1)
+  10.0.0.5 (MAC ba:59:70:e1:44:84) -> s7 (porta 1)
 Conexo: True
 =============================================
 
@@ -195,11 +195,11 @@ Enlaces entre switches:
   s2 (porta 5) <-> s7 (porta 3)
   s2 (porta 6) <-> s8 (porta 3)
 Hosts:
-  10.0.0.1 (MAC 62:d2:16:45:b4:52) -> s3 (porta 1)
-  10.0.0.2 (MAC 9a:ad:a5:1b:c5:4b) -> s4 (porta 1)
-  10.0.0.3 (MAC 12:57:27:0b:a5:9b) -> s5 (porta 1)
-  10.0.0.4 (MAC 0e:dc:a9:7e:e8:f4) -> s6 (porta 1)
-  10.0.0.5 (MAC be:00:f8:17:9a:6d) -> s7 (porta 1)
-  10.0.0.6 (MAC 62:88:f7:43:26:56) -> s8 (porta 1)
+  10.0.0.1 (MAC 32:b6:1a:c2:14:47) -> s3 (porta 1)
+  10.0.0.2 (MAC 62:e5:87:a3:a3:79) -> s4 (porta 1)
+  10.0.0.3 (MAC 4e:db:66:20:de:6e) -> s5 (porta 1)
+  10.0.0.4 (MAC d2:ab:8a:18:55:cc) -> s6 (porta 1)
+  10.0.0.5 (MAC ba:59:70:e1:44:84) -> s7 (porta 1)
+  10.0.0.6 (MAC 02:ba:71:7f:3e:16) -> s8 (porta 1)
 Conexo: True
 =============================================
